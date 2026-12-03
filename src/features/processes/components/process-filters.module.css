@@ -1,0 +1,11 @@
+
+.container {
+    width: 100%;
+  }
+  
+  @media (min-width: 768px) {
+    .container {
+      min-width: 0;
+    }
+  }
+  

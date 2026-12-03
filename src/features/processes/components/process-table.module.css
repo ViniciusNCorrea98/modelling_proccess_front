@@ -1,0 +1,118 @@
+
+.container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    background: var(--surface-color, #ffffff);
+  }
+  
+  .table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  
+  .table th,
+  .table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+    white-space: nowrap;
+  }
+  
+  .table th {
+    background: var(--surface-secondary, #f8fafc);
+    color: var(--text-secondary, #64748b);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  
+  .table td {
+    color: var(--text-primary, #1e293b);
+    font-size: 0.875rem;
+  }
+  
+  .table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .table tbody tr:hover {
+    background: var(--surface-hover, #f8fafc);
+  }
+  
+  .id {
+    color: var(--text-secondary, #64748b) !important;
+    font-weight: 600;
+  }
+  
+  .title {
+    min-width: 200px;
+    font-weight: 600;
+  }
+  
+  .date {
+    color: var(--text-secondary, #64748b) !important;
+  }
+  
+  .priority {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  
+  .priority--low {
+    background: #f1f5f9;
+    color: #475569;
+  }
+  
+  .priority--medium {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  
+  .priority--high {
+    background: #fff7ed;
+    color: #c2410c;
+  }
+  
+  .priority--critical {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+  
+  .actions {
+    text-align: right;
+  }
+  
+  .actions button {
+    border: none;
+    background: transparent;
+    color: var(--primary-color, #155eef);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .actions button:hover {
+    text-decoration: underline;
+  }
+  
+  .actions button:focus-visible {
+    outline: 2px solid var(--primary-color, #155eef);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  
+  @media (max-width: 768px) {
+    .table th,
+    .table td {
+      padding: 12px;
+    }
+  }
+  

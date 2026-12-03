@@ -1,26 +1,30 @@
-
 "use client";
 
 import { useState } from "react";
 
 import { PageHeader } from "@/shared/components/page-header";
 import { KpiCard } from "@/shared/components/kpi-card";
-import { EmptyState } from "@/shared/components/empty-state";
 
 import {
   ProcessFilters,
+  type ProcessPriorityFilter,
   type ProcessStatusFilter,
 } from "@/features/processes/components/process-filters";
-
 import { ProcessTable } from "@/features/processes/components/process-table";
 
 export default function ProcessesPage() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<ProcessStatusFilter>("ALL");
+  const [priority, setPriority] = useState<ProcessPriorityFilter>("ALL");
+  const [dueDateFrom, setDueDateFrom] = useState("");
+  const [dueDateTo, setDueDateTo] = useState("");
 
   function clearFilters() {
     setSearch("");
     setStatus("ALL");
+    setPriority("ALL");
+    setDueDateFrom("");
+    setDueDateTo("");
   }
 
   return (
@@ -78,27 +82,25 @@ export default function ProcessesPage() {
             <p>Consulte e acompanhe os processos cadastrados.</p>
           </div>
 
-          <span className="data-status-label">
-            Integração pendente
-          </span>
+          <span className="data-status-label">Integração pendente</span>
         </div>
 
         <ProcessFilters
           search={search}
           status={status}
+          priority={priority}
+          dueDateFrom={dueDateFrom}
+          dueDateTo={dueDateTo}
           onSearchChange={setSearch}
           onStatusChange={setStatus}
+          onPriorityChange={setPriority}
+          onDueDateFromChange={setDueDateFrom}
+          onDueDateToChange={setDueDateTo}
           onClear={clearFilters}
         />
 
         <ProcessTable processes={[]} />
       </section>
-
-      <EmptyState
-        title="Integração com o back-end pendente"
-        description="A estrutura visual está preparada. A listagem, os indicadores e as operações de cadastro serão habilitados após a validação do contrato de Processo."
-        variant="compact"
-      />
     </div>
   );
 }
